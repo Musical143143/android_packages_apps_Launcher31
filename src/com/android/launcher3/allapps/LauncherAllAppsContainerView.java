@@ -22,12 +22,14 @@ import android.view.WindowInsets;
 import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherState;
 import com.android.launcher3.statemanager.StateManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.GridLayoutManager;
 
 /**
  * AllAppsContainerView with launcher specific callbacks
  */
 public class LauncherAllAppsContainerView extends ActivityAllAppsContainerView<Launcher> {
-
+    private RecyclerView mCategoriesView;
     public LauncherAllAppsContainerView(Context context) {
         this(context, null);
     }
@@ -110,6 +112,20 @@ public class LauncherAllAppsContainerView extends ActivityAllAppsContainerView<L
         return stateManager.getCurrentStableState()
                 .getFloatingSearchBarRestingMarginStart(mActivityContext);
     }
+
+
+@Override
+protected void onFinishInflate() {
+    super.onFinishInflate();
+
+    mCategoriesView = findViewById(R.id.categories_view);
+
+    if (mCategoriesView != null) {
+        mCategoriesView.setLayoutManager(
+                new GridLayoutManager(getContext(), 2));
+    }
+}
+
 
     @Override
     public int getFloatingSearchBarRestingMarginEnd() {

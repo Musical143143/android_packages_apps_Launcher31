@@ -43,6 +43,8 @@ import com.android.launcher3.model.data.AppInfo;
 import com.android.launcher3.model.data.ItemInfo;
 import com.android.launcher3.util.LabelComparator;
 import com.android.launcher3.views.ActivityContext;
+import com.android.launcher3.allapps.AppCategory;
+import com.android.launcher3.allapps.CategoryManager;
 
 import java.io.PrintWriter;
 import java.util.ArrayList;
@@ -273,8 +275,36 @@ public class AlphabeticalAppsList implements AllAppsStore.OnUpdateListener {
                     .flatMap(ArrayList::stream);
         }
 
-        appSteam.forEachOrdered(mApps::add);
-        privateAppStream.forEachOrdered(mPrivateApps::add);
+appSteam.forEachOrdered(mApps::add);
+privateAppStream.forEachOrdered(mPrivateApps::add);
+
+/* -------- CATEGORY SUPPORT START -------- */
+
+try {
+    List<AppCategory> categories =
+            CategoryManager.buildCategories(mActivityContext.asContext(), mApps);
+
+    if (categories != null && !categories.isEmpty()) {
+
+        List<AppInfo> reorderedApps = new ArrayList<>();
+
+        for (AppCategory category : categories) {
+            if (category != null && category.apps != null) {
+                reorderedApps.addAll(category.apps);
+            }
+        }
+
+        if (!reorderedApps.isEmpty()) {
+            mApps.clear();
+            mApps.addAll(reorderedApps);
+        }
+    }
+
+} catch (Exception e) {
+    Log.e(TAG, "Category grouping failed", e);
+}
+
+/* -------- CATEGORY SUPPORT END -------- */
         // Recompose the set of adapter items from the current set of apps
         if (mSearchResults.isEmpty()) {
             updateAdapterItems();
