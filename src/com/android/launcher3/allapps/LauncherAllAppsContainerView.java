@@ -23,6 +23,7 @@ import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherState;
 import com.android.launcher3.statemanager.StateManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.android.launcher3.R;
 import androidx.recyclerview.widget.GridLayoutManager;
 
 /**
